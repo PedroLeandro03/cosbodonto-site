@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dentista em São Sebastião, Brasília | COSB Odontologia</title>
+  <meta name="description" content="Clínica odontológica em São Sebastião, Brasília/DF, com implantes dentários, ortodontia, alinhadores, clareamento, lentes de contato e atendimento humanizado.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="COSB Odontologia em São Sebastião, Brasília">
+  <meta property="og:description" content="Odontologia moderna, atendimento humanizado e tratamentos personalizados em São Sebastião, Brasília/DF.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="shortcut icon" href="assets/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosb: {
+              green: '#007a53',
+              'green-light': '#009c6a',
+              'green-dark': '#00593c',
+              blue: '#1e6a98',
+              'blue-light': '#2a87c2',
+              'blue-dark': '#134d70',
+              cream: '#f7f8f7'
+            }
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          },
+          boxShadow: {
+            soft: '0 16px 45px rgba(15, 23, 42, .08)',
+            premium: '0 28px 70px rgba(15, 23, 42, .14)'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+
+  <style>
+    :root {
+      --green: #007a53;
+      --blue: #1e6a98;
+      --header-height: 80px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--header-height) + 16px); }
+    body {
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.menu-open { overflow: hidden; }
+    body.intro-active { overflow: hidden; }
+
+    #intro-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: 24px;
+      background: #ffffff;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #intro-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-logo-container {
+      width: min(100%, 410px);
+    }
+    .intro-draw-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .intro-path-green { stroke: #007a53; stroke-width: 6; }
+    .intro-path-grey { stroke: #a8a9a9; stroke-width: 4; }
+    .intro-logo-text-group { opacity: 0; }
+    .intro-text-cosb {
+      font-family: 'Dancing Script', cursive;
+      font-size: 85px;
+      fill: #1e6a98;
+    }
+    .intro-text-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      fill: #999999;
+      letter-spacing: .5px;
+    }
+    img { color: transparent; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    iconify-icon { display: inline-flex; flex: 0 0 auto; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #eef1f2; }
+    ::-webkit-scrollbar-thumb { background: #a8b0b5; border-radius: 999px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .hero-overlay {
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.99) 0%, rgba(255,255,255,.94) 38%, rgba(255,255,255,.54) 66%, rgba(255,255,255,.08) 100%),
+        linear-gradient(0deg, rgba(3,18,27,.18), transparent 42%);
+    }
+
+    .mobile-menu {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-panel {
+      transform: translateX(100%);
+      transition: transform .32s cubic-bezier(.2,.8,.2,1);
+    }
+    .mobile-menu.open .mobile-panel { transform: translateX(0); }
+
+    .image-frame::before {
+      content: '';
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 1px solid rgba(30,106,152,.2);
+      border-radius: 24px;
+      z-index: 0;
+    }
+
+    .comparison {
+      --position: 50%;
+      position: relative;
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #dfe7e9;
+      isolation: isolate;
+      box-shadow: 0 18px 50px rgba(15,23,42,.16);
+    }
+    .comparison img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      pointer-events: none;
+    }
+    .comparison__after {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--position)) 0 0);
+      z-index: 2;
+    }
+    .comparison__line {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      bottom: 0;
+      left: var(--position);
+      width: 3px;
+      background: white;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 1px rgba(0,0,0,.05);
+      pointer-events: none;
+    }
+    .comparison__handle {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: var(--position);
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      background: rgba(255,255,255,.98);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      pointer-events: none;
+    }
+    .comparison__range {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .comparison__label {
+      position: absolute;
+      z-index: 6;
+      top: 14px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(10,18,25,.72);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .comparison__label--after { left: 14px; }
+    .comparison__label--before { right: 14px; }
+
+    .hide-scrollbar { scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+    .faq-answer > div { overflow: hidden; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    @media (max-width: 767px) {
+      :root { --header-height: 68px; }
+      .hero-overlay {
+        background:
+          linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.93) 48%, rgba(255,255,255,.70) 73%, rgba(255,255,255,.2) 100%);
+      }
+      .comparison { border-radius: 16px; }
+      .comparison__handle { width: 44px; height: 44px; }
+      .comparison__label { top: 10px; padding: 6px 9px; }
+      .comparison__label--after { left: 10px; }
+      .comparison__label--before { right: 10px; }
+      .image-frame::before { inset: 12px -10px -12px 10px; border-radius: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="intro-active bg-white text-slate-800">
+  <div id="intro-preloader" role="status" aria-label="Carregando o site da COSB">
+    <div class="intro-logo-container">
+      <svg viewBox="0 0 350 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Animação da logo COSB">
+        <g transform="translate(10, 10)">
+          <path class="intro-draw-path intro-path-grey" d="M 25 150 C 40 180, 80 190, 120 180" />
+          <path class="intro-draw-path intro-path-grey" d="M 160 145 C 190 145, 230 110, 240 60" />
+          <path class="intro-draw-path intro-path-grey" d="M 170 120 C 190 125, 215 90, 220 50" />
+          <path class="intro-draw-path intro-path-green" d="M 120 150 C 90 180, 40 160, 25 120 C 10 70, 50 30, 80 20 C 110 10, 125 40, 140 60 C 150 70, 165 30, 180 20 C 200 10, 210 50, 190 100 C 170 150, 140 170, 130 130" />
+        </g>
+        <g class="intro-logo-text-group">
+          <text x="175" y="195" text-anchor="middle" class="intro-text-cosb">COSB</text>
+          <text x="175" y="225" text-anchor="middle" class="intro-text-sub">Centro Odontológico</text>
+          <text x="175" y="245" text-anchor="middle" class="intro-text-sub">de Saúde Bucal</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl transition-shadow">
+    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 md:h-20 lg:px-8">
+      <a href="#inicio" class="flex items-center" aria-label="Ir para o início">
+        <img src="assets/logo-cosb.svg" alt="COSB Centro Odontológico de Saúde Bucal" class="h-14 w-14 object-contain md:h-[72px] md:w-[72px]">
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+        <a href="#sobre" class="text-sm font-medium text-slate-600 transition hover:text-cosb-green">A Clínica</a>
+        <a href="#tratamentos" class="text-sm font-medium text-slate-600 transition hover:text-cosb-green">Tratamentos</a>
+        <a href="#tecnologia" class="text-sm font-medium text-slate-600 transition hover:text-cosb-green">Tecnologia</a>
+        <a href="#casos" class="text-sm font-medium text-slate-600 transition hover:text-cosb-green">Resultados</a>
+        <a href="#faq" class="text-sm font-medium text-slate-600 transition hover:text-cosb-green">FAQ</a>
+      </nav>
+
+      <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="hidden items-center gap-2 rounded-full bg-cosb-blue px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cosb-blue/20 transition hover:-translate-y-0.5 hover:bg-cosb-blue-dark lg:inline-flex">
+        <iconify-icon icon="fa6-brands:whatsapp" width="18" aria-hidden="true"></iconify-icon>
+        Agendar avaliação
+      </a>
+
+      <button id="menu-toggle" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 text-slate-700 transition hover:border-cosb-blue hover:text-cosb-blue lg:hidden" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false">
+        <iconify-icon id="menu-icon" icon="fa6-solid:bars" width="20" aria-hidden="true"></iconify-icon>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] lg:hidden" aria-hidden="true">
+    <button class="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" data-menu-close aria-label="Fechar menu"></button>
+    <aside class="mobile-panel absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white px-6 pb-8 pt-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <img src="assets/logo-cosb.svg" alt="COSB" class="h-16 w-16 object-contain">
+        <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-slate-100 text-slate-700" data-menu-close aria-label="Fechar menu">
+          <iconify-icon icon="fa6-solid:xmark" width="21" aria-hidden="true"></iconify-icon>
+        </button>
+      </div>
+      <nav class="flex flex-1 flex-col gap-1 py-7" aria-label="Navegação mobile">
+        <a href="#sobre" class="mobile-link flex items-center justify-between rounded-xl px-3 py-4 text-base font-semibold text-slate-800 hover:bg-slate-50"><span>A Clínica</span><iconify-icon icon="fa6-solid:chevron-right" width="13"></iconify-icon></a>
+        <a href="#tratamentos" class="mobile-link flex items-center justify-between rounded-xl px-3 py-4 text-base font-semibold text-slate-800 hover:bg-slate-50"><span>Tratamentos</span><iconify-icon icon="fa6-solid:chevron-right" width="13"></iconify-icon></a>
+        <a href="#tecnologia" class="mobile-link flex items-center justify-between rounded-xl px-3 py-4 text-base font-semibold text-slate-800 hover:bg-slate-50"><span>Tecnologia</span><iconify-icon icon="fa6-solid:chevron-right" width="13"></iconify-icon></a>
+        <a href="#casos" class="mobile-link flex items-center justify-between rounded-xl px-3 py-4 text-base font-semibold text-slate-800 hover:bg-slate-50"><span>Resultados</span><iconify-icon icon="fa6-solid:chevron-right" width="13"></iconify-icon></a>
+        <a href="#faq" class="mobile-link flex items-center justify-between rounded-xl px-3 py-4 text-base font-semibold text-slate-800 hover:bg-slate-50"><span>Dúvidas frequentes</span><iconify-icon icon="fa6-solid:chevron-right" width="13"></iconify-icon></a>
+      </nav>
+      <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2 rounded-full bg-cosb-green px-5 py-4 text-sm font-bold text-white shadow-lg shadow-cosb-green/20">
+        <iconify-icon icon="fa6-brands:whatsapp" width="20"></iconify-icon>
+        Agendar pelo WhatsApp
+      </a>
+    </aside>
+  </div>
+
+  <main>
+    <section id="inicio" class="relative flex min-h-[760px] items-center overflow-hidden pt-[68px] md:min-h-screen md:pt-20">
+      <div class="absolute inset-0">
+        <img src="assets/hero-atendimento.webp" alt="Profissional da COSB realizando atendimento odontológico" class="h-full w-full object-cover object-[60%_center] md:object-center" fetchpriority="high">
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-cosb-blue/15 bg-white/80 px-3 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-cosb-blue shadow-sm backdrop-blur sm:text-xs">
+            <iconify-icon icon="fa6-solid:location-dot" width="13"></iconify-icon>
+            São Sebastião, Brasília
+          </span>
+          <h1 class="mt-6 max-w-2xl font-serif text-[2.55rem] font-semibold leading-[1.04] text-slate-950 sm:text-5xl md:text-6xl lg:text-[4.15rem]">
+            Clínica odontológica em São Sebastião, Brasília, para transformar o seu <span class="italic text-cosb-green">sorriso.</span>
+          </h1>
+          <p class="mt-6 max-w-2xl text-base font-light leading-relaxed text-slate-700 sm:text-lg md:text-xl">
+            Na COSB, você encontra implantes dentários, ortodontia, alinhadores invisíveis, clareamento, lentes de contato e clínica geral, com tecnologia moderna, planejamento personalizado e atendimento humanizado.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-cosb-green px-7 py-4 text-center text-sm font-bold text-white shadow-xl shadow-cosb-green/20 transition hover:-translate-y-0.5 hover:bg-cosb-green-dark sm:text-base">
+              <iconify-icon icon="fa6-brands:whatsapp" width="20"></iconify-icon>
+              Agendar pelo WhatsApp
+            </a>
+            <a href="#tratamentos" class="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/90 px-7 py-4 text-center text-sm font-semibold text-slate-800 shadow-sm backdrop-blur transition hover:border-cosb-blue hover:text-cosb-blue sm:text-base">
+              Conhecer tratamentos
+              <iconify-icon icon="fa6-solid:arrow-down" width="14"></iconify-icon>
+            </a>
+          </div>
+
+          <div class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/80 p-3.5 shadow-sm backdrop-blur-md">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cosb-green/10 text-cosb-green"><iconify-icon icon="fa6-solid:clipboard-check" width="17"></iconify-icon></span>
+              <span class="text-xs font-semibold leading-snug text-slate-800">Avaliação detalhada</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/80 p-3.5 shadow-sm backdrop-blur-md">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cosb-blue/10 text-cosb-blue"><iconify-icon icon="fa6-solid:wand-magic-sparkles" width="17"></iconify-icon></span>
+              <span class="text-xs font-semibold leading-snug text-slate-800">Tratamento personalizado</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/80 p-3.5 shadow-sm backdrop-blur-md">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cosb-green/10 text-cosb-green"><iconify-icon icon="fa6-solid:microscope" width="17"></iconify-icon></span>
+              <span class="text-xs font-semibold leading-snug text-slate-800">Tecnologia moderna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative z-10 -mt-4 pb-8 md:-mt-10 md:pb-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-premium md:grid-cols-4 md:rounded-3xl">
+          <article class="flex min-h-32 flex-col items-center justify-center border-b border-r border-slate-100 p-5 text-center md:border-b-0">
+            <iconify-icon icon="fa6-solid:clipboard-list" width="25" class="text-cosb-blue"></iconify-icon>
+            <strong class="mt-3 text-sm text-slate-900 sm:text-base">Planejamento individual</strong>
+            <span class="mt-1 text-xs text-slate-500">Cada sorriso recebe um plano único</span>
+          </article>
+          <article class="flex min-h-32 flex-col items-center justify-center border-b border-slate-100 p-5 text-center md:border-b-0 md:border-r">
+            <iconify-icon icon="fa6-solid:heart" width="25" class="text-cosb-green"></iconify-icon>
+            <strong class="mt-3 text-sm text-slate-900 sm:text-base">Atendimento humano</strong>
+            <span class="mt-1 text-xs text-slate-500">Cuidado em cada etapa</span>
+          </article>
+          <article class="flex min-h-32 flex-col items-center justify-center border-r border-slate-100 p-5 text-center">
+            <iconify-icon icon="fa6-solid:microscope" width="25" class="text-cosb-blue"></iconify-icon>
+            <strong class="mt-3 text-sm text-slate-900 sm:text-base">Tecnologia moderna</strong>
+            <span class="mt-1 text-xs text-slate-500">Mais precisão e conforto</span>
+          </article>
+          <article class="flex min-h-32 flex-col items-center justify-center p-5 text-center">
+            <iconify-icon icon="fa6-solid:user-doctor" width="25" class="text-cosb-green"></iconify-icon>
+            <strong class="mt-3 text-sm text-slate-900 sm:text-base">Equipe qualificada</strong>
+            <span class="mt-1 text-xs text-slate-500">Planejamento personalizado</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="bg-cosb-cream py-16 sm:py-20 lg:py-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <div class="order-2 reveal lg:order-1">
+          <div class="image-frame relative mx-auto max-w-xl">
+            <div class="relative z-10 overflow-hidden rounded-3xl shadow-premium">
+              <img src="assets/clinica-estrutura.webp" alt="Estrutura interna e consultório da COSB" class="aspect-[4/5] w-full object-cover" loading="lazy">
+            </div>
+            <div class="absolute -bottom-5 -left-2 z-20 max-w-[75%] rounded-2xl border border-white/80 bg-white/95 p-4 shadow-soft backdrop-blur sm:-left-6 sm:p-5">
+              <div class="flex items-center gap-3">
+                <span class="grid h-11 w-11 place-items-center rounded-xl bg-cosb-green/10 text-cosb-green"><iconify-icon icon="fa6-solid:shield-heart" width="21"></iconify-icon></span>
+                <div><strong class="block text-sm text-slate-900">Ambiente preparado</strong><span class="text-xs text-slate-500">Conforto, segurança e tecnologia</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 reveal lg:order-2">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-blue sm:text-sm">Sobre a clínica</p>
+          <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">Odontologia de alto padrão, sem perder o cuidado humano.</h2>
+          <div class="mt-7 space-y-5 text-base font-light leading-relaxed text-slate-600 sm:text-lg">
+            <p>A COSB oferece um ambiente moderno, confortável e preparado para proporcionar uma experiência tranquila desde a primeira consulta até o fim do tratamento.</p>
+            <p>Unimos tecnologia, materiais de excelência e profissionais qualificados para criar planos de tratamento seguros, claros e personalizados.</p>
+          </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+              <iconify-icon icon="fa6-solid:circle-check" width="22" class="mt-0.5 text-cosb-green"></iconify-icon>
+              <div><strong class="block text-sm text-slate-900">Estrutura completa</strong><span class="mt-1 block text-xs leading-relaxed text-slate-500">Consultórios modernos e ambiente acolhedor.</span></div>
+            </div>
+            <div class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+              <iconify-icon icon="fa6-solid:map-location-dot" width="22" class="mt-0.5 text-cosb-blue"></iconify-icon>
+              <div><strong class="block text-sm text-slate-900">Fácil acesso</strong><span class="mt-1 block text-xs leading-relaxed text-slate-500">Localização em São Sebastião, Brasília.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tratamentos" class="py-16 sm:py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center reveal">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-green sm:text-sm">Especialidades</p>
+          <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">Soluções completas para cuidar do seu sorriso.</h2>
+          <p class="mt-5 text-base font-light leading-relaxed text-slate-600 sm:text-lg">Da prevenção à reabilitação estética, cada tratamento é planejado de acordo com as suas necessidades.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-7">
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-blue/10 text-cosb-blue transition group-hover:bg-cosb-blue group-hover:text-white"><iconify-icon icon="fa6-solid:tooth" width="27"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Implantes dentários</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Recupere função, segurança e estética com soluções planejadas para cada caso.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-blue">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-green/10 text-cosb-green transition group-hover:bg-cosb-green group-hover:text-white"><iconify-icon icon="fa6-solid:teeth" width="28"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Ortodontia</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Alinhamento dental para melhorar a mordida, a saúde bucal e a harmonia do sorriso.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-green">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-blue/10 text-cosb-blue transition group-hover:bg-cosb-blue group-hover:text-white"><iconify-icon icon="fa6-solid:wand-magic-sparkles" width="27"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Clareamento dental</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Tratamentos seguros para renovar o brilho dos dentes com acompanhamento profissional.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-blue">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-green/10 text-cosb-green transition group-hover:bg-cosb-green group-hover:text-white"><iconify-icon icon="fa6-solid:eye-slash" width="27"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Alinhadores invisíveis</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Uma alternativa discreta, removível e confortável para o tratamento ortodôntico.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-green">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-blue/10 text-cosb-blue transition group-hover:bg-cosb-blue group-hover:text-white"><iconify-icon icon="fa6-solid:gem" width="27"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Lentes de contato</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Correções de cor, formato e proporção com planejamento estético e naturalidade.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-blue">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+          <article class="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:p-8 reveal">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-cosb-green/10 text-cosb-green transition group-hover:bg-cosb-green group-hover:text-white"><iconify-icon icon="fa6-solid:stethoscope" width="27"></iconify-icon></span>
+            <h3 class="mt-6 font-serif text-2xl font-semibold text-slate-950">Clínica geral</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-slate-600">Prevenção, limpezas, restaurações e cuidados essenciais para manter sua saúde bucal.</p>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cosb-green">Conversar com a equipe <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologia" class="overflow-hidden bg-slate-950 py-16 text-white sm:py-20 lg:py-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <div class="reveal">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-green-light sm:text-sm">Tecnologia e materiais</p>
+          <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-5xl">Precisão, previsibilidade e conforto em cada detalhe.</h2>
+          <p class="mt-6 text-base font-light leading-relaxed text-slate-300 sm:text-lg">Investimos em equipamentos modernos e materiais de excelência para diagnósticos mais precisos e tratamentos mais eficientes. A tecnologia também ajuda o paciente a entender melhor cada etapa do planejamento.</p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"><iconify-icon icon="fa6-solid:crosshairs" width="20" class="text-cosb-green-light"></iconify-icon><span class="text-sm text-slate-200">Planejamento preciso</span></div>
+            <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"><iconify-icon icon="fa6-solid:face-smile" width="20" class="text-cosb-green-light"></iconify-icon><span class="text-sm text-slate-200">Mais conforto clínico</span></div>
+          </div>
+          <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold transition hover:bg-white hover:text-slate-950">Conhecer nossa estrutura <iconify-icon icon="fa6-solid:arrow-right" width="13"></iconify-icon></a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal">
+          <figure class="col-span-2 overflow-hidden rounded-3xl sm:col-span-1 sm:row-span-2">
+            <img src="assets/alinhador-transparente.webp" alt="Alinhador transparente apresentado por profissional da COSB" class="h-full min-h-72 w-full object-cover transition duration-700 hover:scale-105 sm:min-h-full" loading="lazy">
+          </figure>
+          <figure class="overflow-hidden rounded-3xl"><img src="assets/implante-modelo.webp" alt="Modelo demonstrativo de implante dentário" class="aspect-square h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy"></figure>
+          <figure class="overflow-hidden rounded-3xl"><img src="assets/modelo-protese.webp" alt="Modelo demonstrativo de prótese dentária" class="aspect-square h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos" class="bg-cosb-cream py-16 sm:py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center reveal">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-blue sm:text-sm">Resultados reais</p>
+          <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">Compare cada transformação com facilidade.</h2>
+          <p class="mt-5 text-base font-light leading-relaxed text-slate-600 sm:text-lg">Deslize sobre a imagem ou use os botões para alternar entre o antes e o depois.</p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-2">
+          <article class="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-soft sm:p-6 reveal">
+            <div class="mb-4 flex items-center justify-between gap-4">
+              <div><p class="text-xs font-bold uppercase tracking-[.14em] text-cosb-blue">Caso 01</p><h3 class="mt-1 font-serif text-xl font-semibold text-slate-950 sm:text-2xl">Harmonia do sorriso</h3></div>
+              <iconify-icon icon="fa6-solid:arrows-left-right" width="22" class="text-slate-400"></iconify-icon>
+            </div>
+            <div class="comparison" data-comparison>
+              <img src="assets/caso-1-antes.webp" alt="Sorriso antes do tratamento">
+              <div class="comparison__after"><img src="assets/caso-1-depois.webp" alt="Sorriso depois do tratamento"></div>
+              <span class="comparison__label comparison__label--after">DEPOIS</span>
+              <span class="comparison__label comparison__label--before">ANTES</span>
+              <div class="comparison__line"></div>
+              <div class="comparison__handle"><iconify-icon icon="fa6-solid:left-right" width="22"></iconify-icon></div>
+              <input class="comparison__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do caso 1">
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <button type="button" class="comparison-button rounded-full border border-slate-200 px-4 py-3 text-xs font-bold text-slate-700 transition hover:border-cosb-blue hover:text-cosb-blue" data-value="0">Ver antes</button>
+              <button type="button" class="comparison-button rounded-full bg-cosb-blue px-4 py-3 text-xs font-bold text-white transition hover:bg-cosb-blue-dark" data-value="100">Ver depois</button>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-soft sm:p-6 reveal">
+            <div class="mb-4 flex items-center justify-between gap-4">
+              <div><p class="text-xs font-bold uppercase tracking-[.14em] text-cosb-green">Caso 02</p><h3 class="mt-1 font-serif text-xl font-semibold text-slate-950 sm:text-2xl">Reabilitação estética</h3></div>
+              <iconify-icon icon="fa6-solid:arrows-left-right" width="22" class="text-slate-400"></iconify-icon>
+            </div>
+            <div class="comparison" data-comparison>
+              <img src="assets/caso-2-antes.webp" alt="Sorriso antes do tratamento">
+              <div class="comparison__after"><img src="assets/caso-2-depois.webp" alt="Sorriso depois do tratamento"></div>
+              <span class="comparison__label comparison__label--after">DEPOIS</span>
+              <span class="comparison__label comparison__label--before">ANTES</span>
+              <div class="comparison__line"></div>
+              <div class="comparison__handle"><iconify-icon icon="fa6-solid:left-right" width="22"></iconify-icon></div>
+              <input class="comparison__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do caso 2">
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <button type="button" class="comparison-button rounded-full border border-slate-200 px-4 py-3 text-xs font-bold text-slate-700 transition hover:border-cosb-green hover:text-cosb-green" data-value="0">Ver antes</button>
+              <button type="button" class="comparison-button rounded-full bg-cosb-green px-4 py-3 text-xs font-bold text-white transition hover:bg-cosb-green-dark" data-value="100">Ver depois</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="avaliacoes" class="py-16 sm:py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
+          <div class="max-w-3xl reveal">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-blue sm:text-sm">Experiências de pacientes</p>
+            <h2 class="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">O que dizem sobre o atendimento da COSB</h2>
+            <p class="mt-4 max-w-2xl text-sm font-light leading-relaxed text-slate-600 sm:text-base">Relatos de quem escolheu nossa clínica para cuidar da saúde bucal com segurança, conforto e acompanhamento próximo.</p>
+          </div>
+
+          <div class="reveal rounded-3xl border border-slate-200 bg-white p-5 shadow-soft sm:min-w-[330px] sm:p-6">
+            <div class="flex items-center gap-5">
+              <strong class="font-serif text-5xl font-semibold leading-none text-slate-950">5,0</strong>
+              <div>
+                <div class="flex gap-1 text-amber-400" aria-label="Cinco estrelas">
+                  <iconify-icon icon="fa6-solid:star" width="18"></iconify-icon><iconify-icon icon="fa6-solid:star" width="18"></iconify-icon><iconify-icon icon="fa6-solid:star" width="18"></iconify-icon><iconify-icon icon="fa6-solid:star" width="18"></iconify-icon><iconify-icon icon="fa6-solid:star" width="18"></iconify-icon>
+                </div>
+                <p class="mt-2 text-xs font-semibold text-slate-700 sm:text-sm">56 avaliações no Google</p>
+                <p class="mt-1 text-xs text-slate-500">Pacientes reais, experiências reais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hide-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:mt-14 lg:gap-6">
+          <article class="w-[86vw] max-w-sm flex-none snap-center rounded-3xl bg-cosb-cream p-6 sm:w-auto sm:max-w-none sm:p-8 reveal"><div class="flex gap-1 text-amber-400"><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon></div><p class="mt-5 text-sm font-light italic leading-relaxed text-slate-700">“Atendimento excelente desde a recepção. Clínica impecável, equipamentos modernos e muito cuidado durante todo o atendimento.”</p><strong class="mt-6 block text-sm text-slate-950">Maria Silva</strong></article>
+          <article class="w-[86vw] max-w-sm flex-none snap-center rounded-3xl bg-cosb-cream p-6 sm:w-auto sm:max-w-none sm:p-8 reveal"><div class="flex gap-1 text-amber-400"><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon></div><p class="mt-5 text-sm font-light italic leading-relaxed text-slate-700">“Fiz meu tratamento de implantes na COSB e o resultado superou minhas expectativas. A estrutura passa muita confiança.”</p><strong class="mt-6 block text-sm text-slate-950">Roberto Alves</strong></article>
+          <article class="w-[86vw] max-w-sm flex-none snap-center rounded-3xl bg-cosb-cream p-6 sm:w-auto sm:max-w-none sm:p-8 reveal"><div class="flex gap-1 text-amber-400"><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon><iconify-icon icon="fa6-solid:star"></iconify-icon></div><p class="mt-5 text-sm font-light italic leading-relaxed text-slate-700">“Ambiente limpo, confortável e uma avaliação muito bem explicada. Me senti segura desde a primeira consulta.”</p><strong class="mt-6 block text-sm text-slate-950">Juliana Costa</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="bg-cosb-cream py-16 sm:py-20 lg:py-28">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-cosb-green sm:text-sm">Informações importantes</p>
+          <h2 class="mt-4 font-serif text-4xl font-semibold text-slate-950 sm:text-5xl">Dúvidas frequentes</h2>
+        </div>
+        <div class="mt-10 space-y-3 reveal">
+          <article class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <button type="button" class="faq-button flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false"><span class="text-sm font-semibold text-slate-900 sm:text-base">Como funciona a avaliação?</span><iconify-icon icon="fa6-solid:chevron-down" width="14" class="faq-chevron text-cosb-green transition-transform"></iconify-icon></button>
+            <div class="faq-answer"><div><p class="border-t border-slate-100 px-5 py-5 text-sm font-light leading-relaxed text-slate-600 sm:px-6">Realizamos um exame clínico detalhado, entendemos suas necessidades e, quando necessário, solicitamos exames complementares para elaborar um plano de tratamento personalizado.</p></div></div>
+          </article>
+          <article class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <button type="button" class="faq-button flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false"><span class="text-sm font-semibold text-slate-900 sm:text-base">Onde a clínica está localizada?</span><iconify-icon icon="fa6-solid:chevron-down" width="14" class="faq-chevron text-cosb-green transition-transform"></iconify-icon></button>
+            <div class="faq-answer"><div><p class="border-t border-slate-100 px-5 py-5 text-sm font-light leading-relaxed text-slate-600 sm:px-6">Quadra 201, Conjunto 1, Lote 12, Sala 201, Setor Residencial Oeste, São Sebastião, Brasília/DF.</p></div></div>
+          </article>
+          <article class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <button type="button" class="faq-button flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false"><span class="text-sm font-semibold text-slate-900 sm:text-base">A clínica aceita convênios?</span><iconify-icon icon="fa6-solid:chevron-down" width="14" class="faq-chevron text-cosb-green transition-transform"></iconify-icon></button>
+            <div class="faq-answer"><div><p class="border-t border-slate-100 px-5 py-5 text-sm font-light leading-relaxed text-slate-600 sm:px-6">Priorizamos o atendimento particular para garantir materiais de qualidade e tempo adequado para cada procedimento. Consulte a equipe sobre possíveis reembolsos do seu plano.</p></div></div>
+          </article>
+          <article class="faq-item overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <button type="button" class="faq-button flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false"><span class="text-sm font-semibold text-slate-900 sm:text-base">Quais são as formas de pagamento?</span><iconify-icon icon="fa6-solid:chevron-down" width="14" class="faq-chevron text-cosb-green transition-transform"></iconify-icon></button>
+            <div class="faq-answer"><div><p class="border-t border-slate-100 px-5 py-5 text-sm font-light leading-relaxed text-slate-600 sm:px-6">Aceitamos PIX, cartões de crédito e débito. Consulte as condições de parcelamento para tratamentos mais extensos.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden bg-cosb-blue py-16 sm:py-20 lg:py-24">
+      <img src="assets/hero-atendimento.webp" alt="" class="absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-multiply" loading="lazy">
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 reveal">
+        <h2 class="font-serif text-4xl font-semibold text-white sm:text-5xl">Dê o primeiro passo para transformar seu sorriso.</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-blue-50 sm:text-lg">Agende uma avaliação e conheça um plano de tratamento feito para suas necessidades.</p>
+        <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-cosb-green px-8 py-4 text-sm font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-cosb-green-light sm:text-base"><iconify-icon icon="fa6-brands:whatsapp" width="21"></iconify-icon>Agendar avaliação</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-3">
+          <img src="assets/logo-cosb.svg" alt="COSB Centro Odontológico de Saúde Bucal" class="h-36 w-36 object-contain object-left">
+          <p class="mt-4 max-w-xs text-sm font-light leading-relaxed text-slate-400">Cuidado odontológico moderno, humano e personalizado em São Sebastião, Brasília.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="https://www.instagram.com/cosb.odontologia/" target="_blank" rel="noopener" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white transition hover:border-cosb-green hover:bg-cosb-green" aria-label="Instagram da COSB"><iconify-icon icon="fa6-brands:instagram" width="19"></iconify-icon></a>
+            <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white transition hover:border-cosb-green hover:bg-cosb-green" aria-label="WhatsApp da COSB"><iconify-icon icon="fa6-brands:whatsapp" width="19"></iconify-icon></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-bold uppercase tracking-[.16em] text-white">Contato e endereço</h3>
+          <ul class="mt-5 space-y-4 text-sm font-light text-slate-400">
+            <li class="flex gap-3"><iconify-icon icon="fa6-solid:phone" width="16" class="mt-0.5 text-cosb-green-light"></iconify-icon><a href="tel:+5561995652836" class="hover:text-white">(61) 99565-2836</a></li>
+            <li class="flex gap-3"><iconify-icon icon="fa6-solid:location-dot" width="16" class="mt-0.5 text-cosb-green-light"></iconify-icon><span>Quadra 201, Conjunto 1, Lote 12, Sala 201<br>Setor Residencial Oeste<br>São Sebastião, Brasília/DF<br>CEP 71692-401</span></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-[.16em] text-white">Horários</h3>
+          <ul class="mt-5 space-y-3 text-sm font-light text-slate-400">
+            <li><span class="block text-slate-200">Segunda a sexta</span>09:00 às 19:00</li>
+            <li><span class="block text-slate-200">Sábado</span>08:00 às 12:00</li>
+            <li><span class="block text-slate-200">Domingo</span>Fechado</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 lg:col-span-4">
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+            <iframe title="Localização da COSB no Google Maps" src="https://www.google.com/maps?q=Quadra+201+Conjunto+1+Lote+12+Sala+201+Setor+Residencial+Oeste+S%C3%A3o+Sebasti%C3%A3o+Bras%C3%ADlia+DF+71692-401&output=embed" class="h-64 w-full border-0 lg:h-72" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Quadra+201+Conjunto+1+Lote+12+Sala+201+Setor+Residencial+Oeste+S%C3%A3o+Sebasti%C3%A3o+Bras%C3%ADlia+DF+71692-401" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white"><iconify-icon icon="fa6-solid:diamond-turn-right" width="14"></iconify-icon>Abrir rota no Google Maps</a>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 COSB. Todos os direitos reservados.</p>
+        <p>Site desenvolvido por Pedro Leandro</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5561995652836" target="_blank" rel="noopener" class="fixed bottom-[max(18px,env(safe-area-inset-bottom))] right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-cosb-green text-white shadow-2xl shadow-cosb-green/30 transition hover:scale-105 md:hidden" aria-label="Agendar pelo WhatsApp">
+    <iconify-icon icon="fa6-brands:whatsapp" width="26"></iconify-icon>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const intro = document.getElementById('intro-preloader');
+      const introPaths = intro ? intro.querySelectorAll('.intro-draw-path') : [];
+      const introText = intro ? intro.querySelector('.intro-logo-text-group') : null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const finishIntro = () => {
+        if (!intro || intro.classList.contains('is-hidden')) return;
+        intro.classList.add('is-hidden');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => intro.remove(), 650);
+      };
+
+      if (intro) {
+        if (reduceMotion) {
+          if (introText) introText.style.opacity = '1';
+          window.setTimeout(finishIntro, 550);
+        } else {
+          introPaths.forEach((path) => {
+            const length = path.getTotalLength();
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+          });
+
+          requestAnimationFrame(() => {
+            window.setTimeout(() => {
+              introPaths.forEach((path) => {
+                path.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.4, 0, .2, 1)';
+                path.style.strokeDashoffset = '0';
+              });
+            }, 60);
+
+            window.setTimeout(() => {
+              if (introText) {
+                introText.style.transition = 'opacity .8s ease-in-out';
+                introText.style.opacity = '1';
+              }
+            }, 1000);
+
+            window.setTimeout(finishIntro, 2200);
+          });
+        }
+
+        window.setTimeout(finishIntro, 3600);
+      }
+      const menu = document.getElementById('mobile-menu');
+      const toggle = document.getElementById('menu-toggle');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeButtons = document.querySelectorAll('[data-menu-close], .mobile-link');
+
+      const setMenu = (open) => {
+        menu.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        menu.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        menuIcon.setAttribute('icon', open ? 'fa6-solid:xmark' : 'fa6-solid:bars');
+      };
+
+      toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+      closeButtons.forEach((element) => element.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+
+      const navbar = document.getElementById('navbar');
+      const updateNavbar = () => navbar.classList.toggle('shadow-md', window.scrollY > 16);
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      document.querySelectorAll('[data-comparison]').forEach((comparison) => {
+        const range = comparison.querySelector('.comparison__range');
+        const card = comparison.closest('article');
+        const setPosition = (value) => {
+          const safeValue = Math.max(0, Math.min(100, Number(value)));
+          comparison.style.setProperty('--position', `${safeValue}%`);
+          range.value = safeValue;
+        };
+        range.addEventListener('input', (event) => setPosition(event.target.value));
+        card.querySelectorAll('.comparison-button').forEach((button) => {
+          button.addEventListener('click', () => setPosition(button.dataset.value));
+        });
+      });
+
+      document.querySelectorAll('.faq-button').forEach((button) => {
+        button.addEventListener('click', () => {
+          const item = button.closest('.faq-item');
+          const willOpen = !item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            other.classList.remove('open');
+            other.querySelector('.faq-button').setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+        revealElements.forEach((element) => observer.observe(element));
+      } else {
+        revealElements.forEach((element) => element.classList.add('active'));
+      }
+    });
+  </script>
+</body>
+</html>
